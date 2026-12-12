@@ -356,3 +356,16 @@ index 968bdf92b..3c08aaf16 100644
  
  void fill_cpu_state(struct cpu_state *cpu, ucontext_t *uc)
  {
+diff --git a/src/object.h b/src/object.h
+index e1e8d27df..62c312ad7 100644
+--- a/src/object.h
++++ b/src/object.h
+@@ -168,7 +168,7 @@ struct _object {
+ STATIC_ASSERT(sizeof(object_t) == 16);
+ 
+ typedef bool (*object_copy_pred_t)(object_t *, void *);
+-typedef bool (*object_copy_fn_t)(object_t *, void *);
++typedef void (*object_copy_fn_t)(object_t *, void *);
+ 
+ typedef struct _object_copy_ctx {
+    generation_t       generation;
